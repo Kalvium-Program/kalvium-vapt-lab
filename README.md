@@ -1,47 +1,35 @@
-# Kalvium VAPT Lab
+# Kalvium VAPT Lab — public environment
 
-Browser-based practice environment. No HLD or curriculum files included.
+**Live:** https://kalvium-program.github.io/kalvium-vapt-lab/
 
-Private repository: https://github.com/Kalvium-Program/kalvium-vapt-lab
+No login, email, invite or subscription. Open the link and practise.
 
-## Features
+Seven interactive workspaces: reconnaissance, network model, simulated Linux terminal, SQL-control evidence, XSS-control evidence, remediation and an integrated challenge. Reset, hints, attempts and progress work entirely in the browser. Use the dashboard's Clear local data button to erase this browser's practice history.
 
-- Student and mentor accounts; invited student registration.
-- Reconnaissance, network, Linux, SQL-control, XSS-control, remediation and integrated workspaces.
-- Per-student state, saved attempts, automatic scoring, hints and reset.
-- Mentor progress view, solutions and scenario enable/disable.
+## Boundaries
 
-**Prototype boundary:** network and terminal are simulations. SQLi/XSS exercises use prepared evidence and secure-control checks, not live exploitable services. No arbitrary shell or exploitation framework runs. Do not advertise this as a production-hardened sandbox.
+This is a public simulation prototype, not an actual penetration-testing sandbox. No live network scanning, real operating-system terminal, injectable database, untrusted script execution or exploitation framework is exposed. SQL/XSS exercises use prepared traces and control models. Public scores and expected answers are inspectable/editable in client code and must not be used for formal assessment. Browser storage is not shared across devices and can be cleared by browser settings; no student records are sent to a backend.
 
-## Local run
+## Deploy
 
-Operator needs Node.js 24+. Students only need a browser.
+GitHub Actions builds `site/` with `node scripts/build-pages.mjs` and deploys through GitHub Pages on pushes to main. Pages settings must use GitHub Actions. The site uses relative assets for repository-path hosting. No Render account is required.
 
-```bash
-npm run setup
-npm start
-```
-
-Open http://127.0.0.1:3000. Generated mentor credentials and student invite are in ignored `.local-credentials`. Never commit secrets or `var/`. Resetting an exercise preserves attempts and best scores.
-
-## Live deployment on Render
-
-1. Sign in at https://dashboard.render.com using an account authorized to access this private GitHub repository.
-2. Choose **New → Blueprint** and connect `Kalvium-Program/kalvium-vapt-lab`.
-3. Render reads `render.yaml`. Review **paid Starter service + persistent disk** costs before approving.
-4. Supply `MENTOR_EMAIL`. Mentor password and student invite are generated environment secrets; retrieve them privately in Render's service settings after creation.
-5. Deploy. Open the generated HTTPS service URL and verify `/api/health`.
-6. Sign in as mentor; create a student account with the invite. Test exercises, reset and persistence across restart before sharing.
-
-Docker config serves on `0.0.0.0:3000`, uses secure cookies and stores SQLite at `/app/var/lab.sqlite` on the persistent disk. GitHub Pages cannot run this backend. Hosting is not yet created; no costs accepted by project tooling. If the service reports disk permission errors, resolve mount ownership for container user `node` before retrying.
-
-See `docs/ARCHITECTURE.md` for production security/operations gaps. Do not expose real vulnerable services. HTTPS, secure enrollment, backups, capacity testing and security review remain operator responsibilities.
-
-## Tests
+## Local static preview
 
 ```bash
-npm run check
-npm test
+node scripts/build-pages.mjs
 ```
 
-13 API tests and a developer Chromium walkthrough validated the prototype. Browser test: `specs/browser.spec.cjs`; requires developer-only Playwright installation. No browser tooling is required on student laptops.
+Serve `site/` using any static web server. Open through HTTP rather than file:// because browser modules require it.
+
+## Repository layout
+
+- `public/`: UI and local browser data adapter.
+- `server/labs.mjs`: reusable teaching models, built into the public site without Node dependencies.
+- `scripts/build-pages.mjs`: generates no-login static version.
+- `.github/workflows/pages.yml`: public deployment.
+- `server/app.mjs`, Dockerfile and Render config: optional legacy backend prototype, NOT used by the public site. No backend accounts or mentor UI are included in the Pages build.
+
+Backend prototype checks: `npm run check` and `npm test`. Public browser smoke check verified no-login startup, reconnaissance completion and saved progress after reload. No HLD or curriculum files are present in the current repository tree.
+
+Never commit `.env`, `.local-credentials`, `var/` or real personal data. Any real executable sandbox expansion needs separate backend security engineering; GitHub Pages cannot host it.
