@@ -1,0 +1,27 @@
+# Operator review required. Persistent disk requires a paid Render service.
+# This deploys the safe simulation prototype, not executable vulnerable labs.
+services:
+  - type: web
+    name: kalvium-vapt-lab
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    disk:
+      name: vapt-progress
+      mountPath: /app/var
+      sizeGB: 1
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: "3000"
+      - key: DATABASE_PATH
+        value: /app/var/lab.sqlite
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: MENTOR_EMAIL
+        sync: false
+      - key: MENTOR_PASSWORD
+        generateValue: true
+      - key: STUDENT_INVITE_CODE
+        generateValue: true

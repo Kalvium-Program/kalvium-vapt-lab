@@ -1,0 +1,10 @@
+.git
+.env
+.local-credentials
+var
+node_modules
+test-results
+playwright-report
+docs
+specs
+test

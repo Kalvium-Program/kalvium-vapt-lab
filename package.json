@@ -1,0 +1,16 @@
+{
+  "name": "kalvium-vapt-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser-based practical security learning prototype with controlled simulations",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "start": "node --env-file=.env server/main.mjs",
+    "test": "node --test --test-concurrency=1 test/*.test.mjs",
+    "check": "node --check server/app.mjs && node --check server/labs.mjs && node --check public/app.js"
+  }
+}

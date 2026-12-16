@@ -1,0 +1,1004 @@
+[
+  {
+    "id": 1,
+    "name": "Ethical Hacking and Reconnaissance",
+    "lus": [
+      {
+        "id": 1,
+        "sequence": "1.1",
+        "title": "Introduction to VAPT",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 2,
+        "sequence": "1.2",
+        "title": "Ethical Hacking, Scope and Rules of Engagement",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 3,
+        "sequence": "1.3",
+        "title": "VAPT Methodology and Assessment Lifecycle",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 4,
+        "sequence": "1.4",
+        "title": "Understanding the Attack Surface",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 5,
+        "sequence": "1.5",
+        "title": "Passive Reconnaissance",
+        "mandatory": true,
+        "status": "prototype",
+        "exercise": "recon",
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 6,
+        "sequence": "1.6",
+        "title": "Domain and DNS Fundamentals",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 7,
+        "sequence": "1.7",
+        "title": "Website and Technology Fingerprinting",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 8,
+        "sequence": "1.8",
+        "title": "Search-Based Information Discovery",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 9,
+        "sequence": "1.9",
+        "title": "Subdomains and Asset Discovery",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 10,
+        "sequence": "1.10",
+        "title": "Reconnaissance Challenge",
+        "mandatory": true,
+        "status": "prototype",
+        "exercise": "recon",
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Network and System Security Assessment",
+    "lus": [
+      {
+        "id": 11,
+        "sequence": "2.1",
+        "title": "Networking Concepts for Security Testing",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 12,
+        "sequence": "2.2",
+        "title": "IP Addresses, Ports and Protocols",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 13,
+        "sequence": "2.3",
+        "title": "Network Discovery and Host Identification",
+        "mandatory": true,
+        "status": "prototype",
+        "exercise": "network",
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 14,
+        "sequence": "2.4",
+        "title": "Port Scanning Fundamentals",
+        "mandatory": true,
+        "status": "prototype",
+        "exercise": "network",
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 15,
+        "sequence": "2.5",
+        "title": "Service and Version Enumeration",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 16,
+        "sequence": "2.6",
+        "title": "Network Traffic Analysis",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 17,
+        "sequence": "2.7",
+        "title": "Linux Fundamentals for Security Testing",
+        "mandatory": true,
+        "status": "prototype",
+        "exercise": "linux",
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 18,
+        "sequence": "2.8",
+        "title": "Linux Permissions and User Security",
+        "mandatory": true,
+        "status": "prototype",
+        "exercise": "linux",
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 19,
+        "sequence": "2.9",
+        "title": "Windows System Security Fundamentals",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 20,
+        "sequence": "2.10",
+        "title": "Common System Misconfigurations",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 21,
+        "sequence": "2.11",
+        "title": "Network and System Assessment Challenge",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Web Application Security Testing",
+    "lus": [
+      {
+        "id": 22,
+        "sequence": "3.1",
+        "title": "Web Application Architecture and HTTP",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 23,
+        "sequence": "3.2",
+        "title": "Understanding Cookies, Sessions and Authentication",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 24,
+        "sequence": "3.3",
+        "title": "OWASP Top 10 and Web Vulnerability Assessment",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 25,
+        "sequence": "3.4",
+        "title": "SQL Injection Fundamentals",
+        "mandatory": true,
+        "status": "prototype",
+        "exercise": "sql",
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 26,
+        "sequence": "3.5",
+        "title": "SQL Injection Detection and Validation",
+        "mandatory": true,
+        "status": "prototype",
+        "exercise": "sql",
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 27,
+        "sequence": "3.6",
+        "title": "Cross-Site Scripting (XSS)",
+        "mandatory": true,
+        "status": "prototype",
+        "exercise": "xss",
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 28,
+        "sequence": "3.7",
+        "title": "Cross-Site Request Forgery (CSRF)",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 29,
+        "sequence": "3.8",
+        "title": "Broken Access Control",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 30,
+        "sequence": "3.9",
+        "title": "Authentication and Password Security",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 31,
+        "sequence": "3.10",
+        "title": "Security Misconfiguration and Information Disclosure",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 32,
+        "sequence": "3.11",
+        "title": "File Upload and Path Traversal Vulnerabilities",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 33,
+        "sequence": "3.12",
+        "title": "Web Application Security Challenge",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Vulnerability Validation and Exploitation",
+    "lus": [
+      {
+        "id": 34,
+        "sequence": "4.1",
+        "title": "Vulnerability Assessment Fundamentals",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 35,
+        "sequence": "4.2",
+        "title": "Vulnerability Scoring and Risk Prioritisation",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 36,
+        "sequence": "4.3",
+        "title": "Understanding Common Vulnerabilities and Exposures (CVE)",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 37,
+        "sequence": "4.4",
+        "title": "Exploit Validation in Controlled Environments",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 38,
+        "sequence": "4.5",
+        "title": "Introduction to Metasploit and Exploitation Frameworks",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 39,
+        "sequence": "4.6",
+        "title": "Safe Exploitation of Vulnerable Services",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 40,
+        "sequence": "4.7",
+        "title": "Privilege and Permission Weaknesses",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 41,
+        "sequence": "4.8",
+        "title": "Password Security and Credential Weaknesses",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 42,
+        "sequence": "4.9",
+        "title": "Basic Post-Exploitation Assessment",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 43,
+        "sequence": "4.10",
+        "title": "Exploitation Evidence and False Positives",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 44,
+        "sequence": "4.11",
+        "title": "Vulnerability Validation Challenge",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "End-to-End VAPT and Remediation",
+    "lus": [
+      {
+        "id": 45,
+        "sequence": "5.1",
+        "title": "Planning an End-to-End VAPT Assessment",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 46,
+        "sequence": "5.2",
+        "title": "Building a Vulnerability Checklist",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 47,
+        "sequence": "5.3",
+        "title": "Conducting a Security Assessment",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 48,
+        "sequence": "5.4",
+        "title": "Analysing and Prioritising Findings",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 49,
+        "sequence": "5.5",
+        "title": "Security Remediation Fundamentals",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 50,
+        "sequence": "5.6",
+        "title": "Remediating Web Application Vulnerabilities",
+        "mandatory": true,
+        "status": "prototype",
+        "exercise": "remediation",
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 51,
+        "sequence": "5.7",
+        "title": "Remediating Network and System Weaknesses",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 52,
+        "sequence": "5.8",
+        "title": "Retesting and Verification",
+        "mandatory": true,
+        "status": "prototype",
+        "exercise": "remediation",
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 53,
+        "sequence": "5.9",
+        "title": "Final Integrated VAPT Challenge",
+        "mandatory": true,
+        "status": "prototype",
+        "exercise": "final",
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      },
+      {
+        "id": 54,
+        "sequence": "5.10",
+        "title": "VAPT Assessment Review and Reflection",
+        "mandatory": true,
+        "status": "planned",
+        "exercise": null,
+        "flow": [
+          "Concept introduction",
+          "Learning objectives",
+          "Short technical explanation",
+          "Guided example",
+          "Interactive exercise",
+          "Independent challenge",
+          "Backend evaluation",
+          "Feedback and summary"
+        ]
+      }
+    ]
+  }
+]

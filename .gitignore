@@ -1,0 +1,8 @@
+.env
+.local-credentials
+var/
+node_modules/
+*.sqlite*
+coverage/
+test-results/
+playwright-report/
