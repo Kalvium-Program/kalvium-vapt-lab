@@ -4,7 +4,6 @@ import { dirname, resolve, extname } from 'node:path';
 import { randomBytes, scryptSync, timingSafeEqual, createHash } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { labs, initialState, act, grade, questions, gradeConcept, mentorGuide, weights } from './labs.mjs';
-const course=JSON.parse(readFileSync(new URL('../data/course.json',import.meta.url)));
 const publicDir=new URL('../public/',import.meta.url);
 function hash(value){const salt=randomBytes(16).toString('hex');return `${salt}:${scryptSync(value,salt,64).toString('hex')}`;}
 function verify(value,stored){const [salt,key]=stored.split(':');return timingSafeEqual(Buffer.from(key,'hex'),scryptSync(value,salt,64));}
@@ -39,7 +38,7 @@ export function createApp({databasePath,mentorEmail,mentorPassword,inviteCode,co
   const categories={};for(const [cat,weight] of Object.entries(weights)){
    const ids=cat==='concept'?['concept']:labs.filter(l=>l.category===cat).map(l=>l.id);
    const average=ids.reduce((n,id)=>n+(scores[id]||0),0)/ids.length;categories[cat]={weight,average,earned:Math.round(average*weight)/100};}
-  return {progress,categories,prototypeWeightedScore:Math.round(Object.values(categories).reduce((n,c)=>n+c.earned,0)*100)/100,completed:db.prepare('SELECT lu FROM completed WHERE user_id=?').all(uid).map(x=>x.lu),attempts:db.prepare('SELECT lab,score,feedback,created FROM attempts WHERE user_id=? ORDER BY id DESC LIMIT 100').all(uid),coverage:'54 LUs mapped; 12 have prototype practice links; remaining LUs are planned, not complete course content. Prototype grades are not full-course certification.'};
+  return {progress,categories,prototypeWeightedScore:Math.round(Object.values(categories).reduce((n,c)=>n+c.earned,0)*100)/100,completed:db.prepare('SELECT lu FROM completed WHERE user_id=?').all(uid).map(x=>x.lu),attempts:db.prepare('SELECT lab,score,feedback,created FROM attempts WHERE user_id=? ORDER BY id DESC LIMIT 100').all(uid),coverage:'Interactive practice environment with saved attempts and per-student exercise state. Network, terminal and vulnerable behavior are controlled simulations.'};
  }
  const server=http.createServer(async(req,res)=>{
   const json=(status,data)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8'});res.end(JSON.stringify(data));};
@@ -84,7 +83,7 @@ export function createApp({databasePath,mentorEmail,mentorPassword,inviteCode,co
    rate(`api:${session.user_id}`,180);const uid=session.user_id;
    if(path==='/api/me'&&req.method==='GET'){json(200,{user:{id:uid,email:session.email,role:session.role},csrf:session.csrf});return;}
    if(path==='/api/logout'&&req.method==='POST'){db.prepare('DELETE FROM sessions WHERE token=?').run(session.token);res.setHeader('Set-Cookie','kv_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0');json(200,{ok:true});return;}
-   if(path==='/api/course'&&req.method==='GET'){json(200,{modules:course,labs:labs.map(l=>({...l,enabled:!!db.prepare('SELECT enabled FROM settings WHERE lab=?').get(l.id).enabled})),questions,weights});return;}
+   if(path==='/api/course'&&req.method==='GET'){json(200,{labs:labs.map(l=>({...l,enabled:!!db.prepare('SELECT enabled FROM settings WHERE lab=?').get(l.id).enabled})),questions,weights});return;}
    if(path==='/api/dashboard'&&req.method==='GET'){json(200,dashboard(uid));return;}
    if(path==='/api/concept'&&req.method==='POST'){const score=gradeConcept(body.answers);const result={score,feedback:score===100?'All concepts correct.':'Review scope, evidence and retesting concepts; then retry.'};record(uid,'concept',result);json(200,result);return;}
    if(path==='/api/mentor'&&req.method==='GET'){

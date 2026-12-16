@@ -5,7 +5,6 @@ COPY --chown=node:node package.json package-lock.json ./
 RUN npm ci --omit=dev --ignore-scripts && mkdir -p /app/var && chown node:node /app/var
 COPY --chown=node:node server ./server
 COPY --chown=node:node public ./public
-COPY --chown=node:node data ./data
 USER node
 EXPOSE 3000
 VOLUME ["/app/var"]
