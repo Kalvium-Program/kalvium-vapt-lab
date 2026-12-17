@@ -9,7 +9,8 @@ const begin=app.indexOf('async function api('),end=app.indexOf('async function d
 app=app.slice(0,begin)+app.slice(end);
 app=app.slice(0,app.indexOf('async function mentor()'))+"account.replaceChildren(el('span','Public practice · saved in this browser'),button('Dashboard',dashboard),button('Clear local data',async()=>{if(confirm('Delete all practice progress in this browser?')){localStorage.removeItem('kalvium-vapt-public-v1');location.reload();}},'danger'));\nawait dashboard();\n";
 app=app.replaceAll('7 · Backend evaluation','7 · Local practice evaluation').replaceAll("l.enabled?'Open workspace':'Disabled by mentor'","'Open workspace'");
-writeFileSync('site/app.js',app);copyFileSync('public/style.css','site/style.css');
+app="import {installNavigation} from './setup-workspace.mjs';\n"+app.replace('await dashboard();\n', 'const renderPublic=installNavigation({root,account,el,add,button,dashboard});\nawait renderPublic();\n');
+writeFileSync('site/app.js',app);copyFileSync('public/setup-workspace.mjs','site/setup-workspace.mjs');copyFileSync('public/style.css','site/style.css');
 let html=readFileSync('public/index.html','utf8').replaceAll('href="/"','href="./"').replaceAll('href="/style.css"','href="./style.css"').replaceAll('src="/app.js"','src="./app.js"').replace('Cybersecurity · AMET · Semester 6','Public interactive practice').replace('Authorized training only · Prototype: simulated services and terminal · No live exploitation · No student installs','Public simulation · No login · Progress stored only in this browser · Client-side practice scores · No live exploitation');
 writeFileSync('site/index.html',html);copyFileSync('public/local-api.mjs','site/local-api.mjs');writeFileSync('site/.nojekyll','');
 console.log('Public no-login site built in site/');
