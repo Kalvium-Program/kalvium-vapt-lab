@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 258" role="img" aria-labelledby="title desc">
+<title id="title">HarborLink retest decision board</title><desc id="desc">First correction blocks both customers, so the finding stays open. Revised correction denies the non-owner and allows the owner, supporting closure within tested coverage.</desc>
+<rect x="1" y="1" width="818" height="256" rx="16" fill="#f8fafc" stroke="#dbe4ec"/>
+<g font-family="Arial,sans-serif"><text x="27" y="39" font-size="24" font-weight="700" fill="#16384d">HarborLink · Retest decision board</text>
+<rect x="26" y="58" width="374" height="173" rx="12" fill="#fffbeb" stroke="#efcc89"/><rect x="420" y="58" width="374" height="173" rx="12" fill="#ecfdf5" stroke="#a3caba"/>
+<g font-size="18" font-weight="700" fill="#16384d"><text x="48" y="88">First correction</text><text x="442" y="88">Revised correction</text></g>
+<g font-size="17" fill="#334155"><text x="48" y="119">Non-owner: denied as expected</text><text x="48" y="146">Owner: denied unexpectedly</text><text x="442" y="119">Non-owner: denied as expected</text><text x="442" y="146">Owner: allowed as expected</text></g>
+<path d="M48 165H378M442 165H772" stroke="#cbd5e1"/>
+<text x="48" y="191" font-size="17" font-weight="700" fill="#92400e">Keep open · Return for correction</text><text x="442" y="191" font-size="17" font-weight="700" fill="#065f46">Verified · Close tested finding only</text>
+<g font-size="14" fill="#475569"><text x="48" y="212">Legitimate use no longer works.</text><text x="442" y="212">Other actions remain untested.</text></g></g></svg>
