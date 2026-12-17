@@ -1,0 +1,407 @@
+[
+  {
+    "id": "1.5",
+    "title": "Gathering Information through Passive Reconnaissance",
+    "module": "Ethical Hacking and Reconnaissance",
+    "type": "Mandatory",
+    "family": "recon",
+    "task": "Inspect local DNS/header records and separate owned assets from a vendor. Work in the dedicated assignment workspace using synthetic data and authorised targets.",
+    "submission": "Upload 2\u20133 screenshots showing the relevant action and result, with a short explanation in the course path."
+  },
+  {
+    "id": "1.6.1",
+    "title": "Analysing DNS Records and Scope",
+    "module": "Ethical Hacking and Reconnaissance",
+    "type": "Bonus",
+    "family": "dns",
+    "task": "Repeat the preceding concept in a fresh scenario: match A, CNAME, MX and TXT records to supplied domain questions. Work in the dedicated assignment workspace using synthetic data and authorised targets.",
+    "submission": "Upload 2\u20133 screenshots showing the relevant action and result, with a short explanation in the course path."
+  },
+  {
+    "id": "1.9",
+    "title": "Discovering Subdomains and Consolidating Assets",
+    "module": "Ethical Hacking and Reconnaissance",
+    "type": "Mandatory",
+    "family": "recon",
+    "task": "Merge supplied DNS/certificate inventory snapshots and exclude unrelated names. Work in the dedicated assignment workspace using synthetic data and authorised targets.",
+    "submission": "Upload 2\u20133 screenshots showing the relevant action and result, with a short explanation in the course path."
+  },
+  {
+    "id": "1.9.1",
+    "title": "Consolidating Assets from Multiple Sources",
+    "module": "Ethical Hacking and Reconnaissance",
+    "type": "Bonus",
+    "family": "recon",
+    "task": "Repeat the preceding concept in a fresh scenario: merge supplied DNS/certificate inventory snapshots and exclude unrelated names. Work in the dedicated assignment workspace using synthetic data and authorised targets.",
+    "submission": "Enter a short subjective response in the course path explaining your conclusion, the supporting observations and the appropriate control or next step. Attach a screenshot only when it supports your reasoning."
+  },
+  {
+    "id": "1.10",
+    "title": "Building a Scoped Reconnaissance Profile",
+    "module": "Ethical Hacking and Reconnaissance",
+    "type": "Mandatory",
+    "family": "recon",
+    "task": "Inspect DNS and headers then submit the authorized web hostnames. Work in the dedicated assignment workspace using synthetic data and authorised targets.",
+    "submission": "Upload one concise PDF containing selected task/result screenshots, a short findings table and a brief explanation of the verified outcome. Submit through the course path."
+  },
+  {
+    "id": "ASM-01",
+    "title": "Module 1 Practical Assessment Checkpoint",
+    "module": "Ethical Hacking and Reconnaissance",
+    "type": "Scheduled assessment",
+    "family": "recon",
+    "task": "Complete a fresh module-level practical check using previously taught concepts; Module 5 verifies the completed integrated project.",
+    "submission": "Relevant task/result evidence with a short explanation."
+  },
+  {
+    "id": "1.10.1",
+    "title": "Investigating Another Organisation\u2019s Exposed Assets",
+    "module": "Ethical Hacking and Reconnaissance",
+    "type": "Bonus",
+    "family": "recon",
+    "task": "Repeat the preceding concept in a fresh scenario: inspect DNS and headers then submit the authorized web hostnames. Work in the dedicated assignment workspace using synthetic data and authorised targets.",
+    "submission": "Upload 2\u20133 screenshots showing the relevant action and result, with a short explanation in the course path."
+  },
+  {
+    "id": "2.3",
+    "title": "Discovering Hosts within Authorised Networks",
+    "module": "Network and System Security Assessment",
+    "type": "Mandatory",
+    "family": "network",
+    "task": "Run model discovery and match discovered hosts to topology. Work in the dedicated assignment workspace using synthetic data and authorised targets.",
+    "submission": "Upload 2\u20133 screenshots showing the relevant action and result, with a short explanation in the course path."
+  },
+  {
+    "id": "2.4",
+    "title": "Interpreting Scans and Exposed Services",
+    "module": "Network and System Security Assessment",
+    "type": "Mandatory",
+    "family": "network",
+    "task": "Scan only fixed portal/API targets and compare states with baseline. Work in the dedicated assignment workspace using synthetic data and authorised targets.",
+    "submission": "Upload 2\u20133 screenshots showing the relevant action and result, with a short explanation in the course path."
+  },
+  {
+    "id": "2.6.1",
+    "title": "Interpreting a New Traffic Capture",
+    "module": "Network and System Security Assessment",
+    "type": "Bonus",
+    "family": "traffic",
+    "task": "Repeat the preceding concept in a fresh scenario: order supplied DNS/HTTP packet cards and annotate request/response roles. Work in the dedicated assignment workspace using synthetic data and authorised targets.",
+    "submission": "Upload 2\u20133 screenshots showing the relevant action and result, with a short explanation in the course path."
+  },
+  {
+    "id": "2.7",
+    "title": "Exploring Linux Files and Services",
+    "module": "Network and System Security Assessment",
+    "type": "Mandatory",
+    "family": "terminal",
+    "task": "Use help, pwd, ls, id and cat config.env in the fixed terminal. Work in the dedicated assignment workspace using synthetic data and authorised targets.",
+    "submission": "Upload 2\u20133 screenshots showing the relevant action and result, with a short explanation in the course path."
+  },
+  {
+    "id": "2.8",
+    "title": "Assessing Linux Users and Permissions",
+    "module": "Network and System Security Assessment",
+    "type": "Mandatory",
+    "family": "permissions",
+    "task": "Inspect ls -l, apply the allowed owner-only permission change and verify. Work in the dedicated assignment workspace using synthetic data and authorised targets.",
+    "submission": "Upload 2\u20133 screenshots showing the relevant action and result, with a short explanation in the course path."
+  },
+  {
+    "id": "2.8.1",
+    "title": "Correcting Permissions in Another Workspace",
+    "module": "Network and System Security Assessment",
+    "type": "Bonus",
+    "family": "permissions",
+    "task": "Repeat the preceding concept in a fresh scenario: inspect ls -l, apply the allowed owner-only permission change and verify. Work in the dedicated assignment workspace using synthetic data and authorised targets.",
+    "submission": "Upload 2\u20133 screenshots showing the relevant action and result, with a short explanation in the course path."
+  },
+  {
+    "id": "2.10",
+    "title": "Identifying and Correcting System Misconfigurations",
+    "module": "Network and System Security Assessment",
+    "type": "Mandatory",
+    "family": "system",
+    "task": "Review three synthetic host-setting cards and select reversible improvements. Work in the dedicated assignment workspace using synthetic data and authorised targets.",
+    "submission": "Upload 2\u20133 screenshots showing the relevant action and result, with a short explanation in the course path."
+  },
+  {
+    "id": "2.11",
+    "title": "Assessing Network and System Security",
+    "module": "Network and System Security Assessment",
+    "type": "Mandatory",
+    "family": "system",
+    "task": "Investigate a fresh fixed topology and synthetic permission record. Work in the dedicated assignment workspace using synthetic data and authorised targets.",
+    "submission": "Upload one concise PDF containing selected task/result screenshots, a short findings table and a brief explanation of the verified outcome. Submit through the course path."
+  },
+  {
+    "id": "ASM-02",
+    "title": "Module 2 Practical Assessment Checkpoint",
+    "module": "Network and System Security Assessment",
+    "type": "Scheduled assessment",
+    "family": "system",
+    "task": "Complete a fresh module-level practical check using previously taught concepts; Module 5 verifies the completed integrated project.",
+    "submission": "Relevant task/result evidence with a short explanation."
+  },
+  {
+    "id": "2.11.1",
+    "title": "Investigating Additional Network Configuration Weaknesses",
+    "module": "Network and System Security Assessment",
+    "type": "Bonus",
+    "family": "system",
+    "task": "Repeat the preceding concept in a fresh scenario: investigate a fresh fixed topology and synthetic permission record. Work in the dedicated assignment workspace using synthetic data and authorised targets.",
+    "submission": "Enter a short subjective response in the course path explaining your conclusion, the supporting observations and the appropriate control or next step. Attach a screenshot only when it supports your reasoning."
+  },
+  {
+    "id": "3.5",
+    "title": "Investigating SQL Injection and Query Controls",
+    "module": "Web Application Security Testing",
+    "type": "Mandatory",
+    "family": "query",
+    "task": "Inspect SQL evidence, select bound values and run the model retest. Work in the dedicated assignment workspace using synthetic data and authorised targets.",
+    "submission": "Upload 2\u20133 screenshots showing the relevant action and result, with a short explanation in the course path."
+  },
+  {
+    "id": "3.5.1",
+    "title": "Comparing Query Construction and Remediation",
+    "module": "Web Application Security Testing",
+    "type": "Bonus",
+    "family": "query",
+    "task": "Repeat the preceding concept in a fresh scenario: inspect SQL evidence, select bound values and run the model retest. Work in the dedicated assignment workspace using synthetic data and authorised targets.",
+    "submission": "Enter a short subjective response in the course path explaining your conclusion, the supporting observations and the appropriate control or next step. Attach a screenshot only when it supports your reasoning."
+  },
+  {
+    "id": "3.8",
+    "title": "Investigating Broken Access Control Vulnerabilities",
+    "module": "Web Application Security Testing",
+    "type": "Mandatory",
+    "family": "access",
+    "task": "Compare synthetic role/object access matrix to prepared responses and correct the rule. Work in the dedicated assignment workspace using synthetic data and authorised targets.",
+    "submission": "Upload 2\u20133 screenshots showing the relevant action and result, with a short explanation in the course path."
+  },
+  {
+    "id": "3.8.1",
+    "title": "Checking Access for Different Users",
+    "module": "Web Application Security Testing",
+    "type": "Bonus",
+    "family": "access",
+    "task": "Repeat the preceding concept in a fresh scenario: compare synthetic role/object access matrix to prepared responses and correct the rule. Work in the dedicated assignment workspace using synthetic data and authorised targets.",
+    "submission": "Enter a short subjective response in the course path explaining your conclusion, the supporting observations and the appropriate control or next step. Attach a screenshot only when it supports your reasoning."
+  },
+  {
+    "id": "3.10",
+    "title": "Identifying Misconfiguration and Information Disclosure",
+    "module": "Web Application Security Testing",
+    "type": "Mandatory",
+    "family": "errors",
+    "task": "Inspect synthetic error/configuration records and switch to safe response policy. Work in the dedicated assignment workspace using synthetic data and authorised targets.",
+    "submission": "Upload 2\u20133 screenshots showing the relevant action and result, with a short explanation in the course path."
+  },
+  {
+    "id": "3.11",
+    "title": "Assessing Upload Restrictions and Path Handling",
+    "module": "Web Application Security Testing",
+    "type": "Mandatory",
+    "family": "files",
+    "task": "Classify supplied file metadata and normalized-path decision cards. Work in the dedicated assignment workspace using synthetic data and authorised targets.",
+    "submission": "Upload 2\u20133 screenshots showing the relevant action and result, with a short explanation in the course path."
+  },
+  {
+    "id": "3.12",
+    "title": "Investigating Web Application Security Weaknesses",
+    "module": "Web Application Security Testing",
+    "type": "Mandatory",
+    "family": "access",
+    "task": "Investigate fresh request/control traces and verify two modeled improvements. Work in the dedicated assignment workspace using synthetic data and authorised targets.",
+    "submission": "Upload one concise PDF containing selected task/result screenshots, a short findings table and a brief explanation of the verified outcome. Submit through the course path."
+  },
+  {
+    "id": "ASM-03",
+    "title": "Module 3 Practical Assessment Checkpoint",
+    "module": "Web Application Security Testing",
+    "type": "Scheduled assessment",
+    "family": "access",
+    "task": "Complete a fresh module-level practical check using previously taught concepts; Module 5 verifies the completed integrated project.",
+    "submission": "Relevant task/result evidence with a short explanation."
+  },
+  {
+    "id": "3.12.1",
+    "title": "Investigating Another Web Security Scenario",
+    "module": "Web Application Security Testing",
+    "type": "Bonus",
+    "family": "access",
+    "task": "Repeat the preceding concept in a fresh scenario: investigate fresh request/control traces and verify two modeled improvements. Work in the dedicated assignment workspace using synthetic data and authorised targets.",
+    "submission": "Upload 2\u20133 screenshots showing the relevant action and result, with a short explanation in the course path."
+  },
+  {
+    "id": "4.3.1",
+    "title": "Checking Vulnerability Applicability across Configurations",
+    "module": "Vulnerability Validation and Exploitation",
+    "type": "Bonus",
+    "family": "evidence",
+    "task": "Repeat the preceding concept in a fresh scenario: match a curated offline CVE teaching record to supplied version/configuration facts. Work in the dedicated assignment workspace using synthetic data and authorised targets.",
+    "submission": "Enter a short subjective response in the course path explaining your conclusion, the supporting observations and the appropriate control or next step. Attach a screenshot only when it supports your reasoning."
+  },
+  {
+    "id": "4.5",
+    "title": "Investigating Framework Validation and Evidence",
+    "module": "Vulnerability Validation and Exploitation",
+    "type": "Mandatory",
+    "family": "workflow",
+    "task": "Use an interactive framework-workflow simulator to order authorization and validation stages, inspect a synthetic result, identify missing corroboration and compare it with a corrected evidence record.",
+    "submission": "Upload 2\u20133 task/result screenshots and a short explanation in the course path."
+  },
+  {
+    "id": "4.6",
+    "title": "Validating Service Controls and Remediation",
+    "module": "Vulnerability Validation and Exploitation",
+    "type": "Mandatory",
+    "family": "access",
+    "task": "Operate a fixed toy-service control model, record its baseline permission decision, select a corrected access rule and run negative and legitimate-use checks.",
+    "submission": "Upload 2\u20133 task/result screenshots and a short explanation in the course path."
+  },
+  {
+    "id": "4.7",
+    "title": "Assessing Privilege Boundaries and Permissions",
+    "module": "Vulnerability Validation and Exploitation",
+    "type": "Mandatory",
+    "family": "access",
+    "task": "Review synthetic owner/role decisions and fix one excessive permission. Work in the dedicated assignment workspace using synthetic data and authorised targets.",
+    "submission": "Upload 2\u20133 screenshots showing the relevant action and result, with a short explanation in the course path."
+  },
+  {
+    "id": "4.7.1",
+    "title": "Comparing Role Boundaries and Credential Policies",
+    "module": "Vulnerability Validation and Exploitation",
+    "type": "Bonus",
+    "family": "access",
+    "task": "Repeat the preceding concept in a fresh scenario: review synthetic owner/role decisions and fix one excessive permission. Work in the dedicated assignment workspace using synthetic data and authorised targets.",
+    "submission": "Enter a short subjective response in the course path explaining your conclusion, the supporting observations and the appropriate control or next step. Attach a screenshot only when it supports your reasoning."
+  },
+  {
+    "id": "4.11",
+    "title": "Validating and Prioritising Vulnerability Findings",
+    "module": "Vulnerability Validation and Exploitation",
+    "type": "Mandatory",
+    "family": "evidence",
+    "task": "Classify fresh offline vulnerability records and select a verifiable remedy. Work in the dedicated assignment workspace using synthetic data and authorised targets.",
+    "submission": "Upload one concise PDF containing selected task/result screenshots, a short findings table and a brief explanation of the verified outcome. Submit through the course path."
+  },
+  {
+    "id": "ASM-04",
+    "title": "Module 4 Practical Assessment Checkpoint",
+    "module": "Vulnerability Validation and Exploitation",
+    "type": "Scheduled assessment",
+    "family": "evidence",
+    "task": "Complete a fresh module-level practical check using previously taught concepts; Module 5 verifies the completed integrated project.",
+    "submission": "Relevant task/result evidence with a short explanation."
+  },
+  {
+    "id": "4.11.1",
+    "title": "Investigating Conflicting Vulnerability Evidence Records",
+    "module": "Vulnerability Validation and Exploitation",
+    "type": "Bonus",
+    "family": "evidence",
+    "task": "Repeat the preceding concept in a fresh scenario: classify fresh offline vulnerability records and select a verifiable remedy. Work in the dedicated assignment workspace using synthetic data and authorised targets.",
+    "submission": "Enter a short subjective response in the course path explaining your conclusion, the supporting observations and the appropriate control or next step. Attach a screenshot only when it supports your reasoning."
+  },
+  {
+    "id": "5.2",
+    "title": "Building Checklists and Tracking Coverage",
+    "module": "End-to-End VAPT and Remediation",
+    "type": "Mandatory",
+    "family": "coverage",
+    "task": "Map assets and control questions to prior module checks. Work in the dedicated assignment workspace using synthetic data and authorised targets.",
+    "submission": "Enter a short subjective response in the course path explaining your conclusion, the supporting observations and the appropriate control or next step. Attach a screenshot only when it supports your reasoning."
+  },
+  {
+    "id": "5.3",
+    "title": "Conducting Integrated Network and Application Assessments",
+    "module": "End-to-End VAPT and Remediation",
+    "type": "Mandatory",
+    "family": "integrated",
+    "task": "Discover fixed assets and inspect network, terminal and HTTP evidence. Work in the dedicated assignment workspace using synthetic data and authorised targets.",
+    "submission": "Upload 2\u20133 screenshots showing the relevant action and result, with a short explanation in the course path."
+  },
+  {
+    "id": "5.4",
+    "title": "Consolidating Findings and Prioritising Remediation",
+    "module": "End-to-End VAPT and Remediation",
+    "type": "Mandatory",
+    "family": "priority",
+    "task": "Deduplicate three synthetic issues and rank using supplied business context. Work in the dedicated assignment workspace using synthetic data and authorised targets.",
+    "submission": "Enter a short subjective response in the course path explaining your conclusion, the supporting observations and the appropriate control or next step. Attach a screenshot only when it supports your reasoning."
+  },
+  {
+    "id": "5.4.1",
+    "title": "Ranking Findings for Different Business Contexts",
+    "module": "End-to-End VAPT and Remediation",
+    "type": "Bonus",
+    "family": "priority",
+    "task": "Repeat the preceding concept in a fresh scenario: deduplicate three synthetic issues and rank using supplied business context. Work in the dedicated assignment workspace using synthetic data and authorised targets.",
+    "submission": "Enter a short subjective response in the course path explaining your conclusion, the supporting observations and the appropriate control or next step. Attach a screenshot only when it supports your reasoning."
+  },
+  {
+    "id": "5.6",
+    "title": "Correcting Vulnerabilities in Web Applications",
+    "module": "End-to-End VAPT and Remediation",
+    "type": "Mandatory",
+    "family": "web",
+    "task": "Set bound query/text rendering controls and compare model retests. Work in the dedicated assignment workspace using synthetic data and authorised targets.",
+    "submission": "Upload 2\u20133 screenshots showing the relevant action and result, with a short explanation in the course path."
+  },
+  {
+    "id": "5.7",
+    "title": "Correcting Network and System Weaknesses",
+    "module": "End-to-End VAPT and Remediation",
+    "type": "Mandatory",
+    "family": "system",
+    "task": "Correct modeled permissions and unnecessary management exposure. Work in the dedicated assignment workspace using synthetic data and authorised targets.",
+    "submission": "Upload 2\u20133 screenshots showing the relevant action and result, with a short explanation in the course path."
+  },
+  {
+    "id": "5.8",
+    "title": "Retesting Improvements and Verifying Closure",
+    "module": "End-to-End VAPT and Remediation",
+    "type": "Mandatory",
+    "family": "retest",
+    "task": "Run remediation checks and classify fixed/partial/not-fixed/not-retested examples. Work in the dedicated assignment workspace using synthetic data and authorised targets.",
+    "submission": "Upload 2\u20133 screenshots showing the relevant action and result, with a short explanation in the course path."
+  },
+  {
+    "id": "5.8.1",
+    "title": "Retesting Partially Corrected Security Controls",
+    "module": "End-to-End VAPT and Remediation",
+    "type": "Bonus",
+    "family": "retest",
+    "task": "Repeat the preceding concept in a fresh scenario: run remediation checks and classify fixed/partial/not-fixed/not-retested examples. Work in the dedicated assignment workspace using synthetic data and authorised targets.",
+    "submission": "Enter a short subjective response in the course path explaining your conclusion, the supporting observations and the appropriate control or next step. Attach a screenshot only when it supports your reasoning."
+  },
+  {
+    "id": "5.9",
+    "title": "Completing an Integrated VAPT Assessment",
+    "module": "End-to-End VAPT and Remediation",
+    "type": "Mandatory",
+    "family": "integrated",
+    "task": "Perform model discovery/inspection, apply controls, close management exposure and retest. Work in the dedicated assignment workspace using synthetic data and authorised targets.",
+    "submission": "Upload one concise PDF containing selected task/result screenshots, a short findings table and a brief explanation of the verified outcome. Submit through the course path."
+  },
+  {
+    "id": "ASM-05",
+    "title": "Module 5 Practical Assessment Checkpoint",
+    "module": "End-to-End VAPT and Remediation",
+    "type": "Scheduled assessment",
+    "family": "integrated",
+    "task": "Complete a fresh module-level practical check using previously taught concepts; Module 5 verifies the completed integrated project.",
+    "submission": "Relevant task/result evidence with a short explanation."
+  },
+  {
+    "id": "5.10.1",
+    "title": "Investigating a Fresh Integrated Scenario",
+    "module": "End-to-End VAPT and Remediation",
+    "type": "Bonus",
+    "family": "integrated",
+    "task": "Repeat the preceding concept in a fresh scenario: review own evidence, correct one weak inference and demonstrate selected result. Work in the dedicated assignment workspace using synthetic data and authorised targets.",
+    "submission": "Enter a short subjective response in the course path explaining your conclusion, the supporting observations and the appropriate control or next step. Attach a screenshot only when it supports your reasoning."
+  }
+]

@@ -1,0 +1,83 @@
+const root=document.querySelector('#app'),notice=document.querySelector('#notice');
+const assignments=await fetch('./assignments.json').then(r=>r.json());
+const e=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
+const add=(p,...nodes)=>{p.append(...nodes);return p;};
+function button(text,fn){const b=e('button',text);b.type='button';b.onclick=()=>{try{fn();}catch(err){notice.textContent=err.message;}};return b;}
+function field(p,name,value='',multi=false){const l=e('label',name),n=e(multi?'textarea':'input');n.value=value;if(multi){n.rows=5;n.style.width='100%';}l.append(n);p.append(l);return n;}
+function select(p,label,choices){const l=e('label',label),s=e('select');for(const [v,t] of choices){const o=e('option',t);o.value=v;s.append(o);}l.append(s);p.append(l);return s;}
+const key=id=>'kalvium-assignment-v2:'+id;
+function state(id){try{return JSON.parse(localStorage.getItem(key(id)))||{};}catch{return {};}}
+const save=(id,s)=>localStorage.setItem(key(id),JSON.stringify(s));
+const go=id=>{location.hash=id?'#/assignment/'+id:'#/assignments';};
+document.querySelector('#account').replaceChildren(button('Assignments',()=>go()),e('span','No login · local progress'));
+function catalogue(){root.replaceChildren();add(root,e('p','Kalvium VAPT Lab'),e('h1','Assignment Workspaces'),e('p',`${assignments.length} LLD assignment entries: 25 mandatory, 15 bonus and 5 assessment checkpoints. Related assignments reuse interactive engines with separate saved attempts. This is a browser prototype; family workspaces are not all bespoke, fully authored LLD scenarios.`));
+ for(const module of [...new Set(assignments.map(a=>a.module))]){root.append(e('h2',module));const grid=e('div');grid.className='grid';for(const a of assignments.filter(a=>a.module===module)){const card=e('section');card.className='card';add(card,e('small',`${a.id} · ${a.type}`),e('h3',a.title),e('p',state(a.id).passed?'Local checks passed':'Interactive workspace'),button('Open assignment',()=>go(a.id)));grid.append(card);}root.append(grid);}}
+function workspace(a){let s=state(a.id);root.replaceChildren();add(root,e('p',`${a.id} · ${a.type}`),e('h1',a.title),e('p',a.task));const layout=e('div');layout.className='workspace';const left=e('section'),right=e('section');left.className=right.className='panel';const output=e('pre','Perform the task to see its output.');output.setAttribute('aria-live','polite');const log=[];
+ function show(x){log.push(typeof x==='string'?x:JSON.stringify(x,null,2));output.textContent=log.slice(-15).join('\n\n');}
+ function record(result,pass=false){s.last=result;s.passed=pass;save(a.id,s);show(result);}
+ add(left,e('h2','Work area'),e('p','Change inputs, inspect the result and compare weak versus corrected controls. Nothing here sends requests to arbitrary targets or executes untrusted code.'));
+ const variant=a.id.split('').reduce((n,c)=>n+c.charCodeAt(0),0)%3;
+ const host=['portal','dispatch','cargo'][variant]+'.harbor.test';const address='10.77.'+(variant+1)+'.10';
+ if(['recon','dns'].includes(a.family)){
+  const records=[{name:host,type:'A',value:address,owner:'HarborLink'},{name:'api.harbor.test',type:'A',value:'10.77.1.20',owner:'HarborLink'},{name:host,type:'CNAME-INVENTORY',value:host,owner:'HarborLink'},{name:'harbor.test',type:'MX',value:'mail.vendor.invalid',owner:'Vendor'},{name:'archive.vendor.invalid',type:'A',value:'192.0.2.18',owner:'Vendor'}];
+  add(left,e('p','Scope: HarborLink A-record web hosts only. Vendor services are excluded. Duplicate observations do not create new assets.'),e('pre',JSON.stringify(records,null,2)));
+  const filter=field(left,'Filter records by name or type');left.append(button('Query local dataset',()=>{s.inspected=true;save(a.id,s);show(records.filter(r=>JSON.stringify(r).toLowerCase().includes(filter.value.toLowerCase())));}));
+  const answer=field(left,'Type the two unique in-scope hostnames, comma separated');left.append(button('Validate inventory',()=>{const entries=answer.value.split(',').map(x=>x.trim().toLowerCase()).filter(Boolean);const expected=[host,'api.harbor.test'].sort();const pass=s.inspected&&JSON.stringify([...new Set(entries)].sort())===JSON.stringify(expected)&&entries.length===2;record({submitted:entries,scopeCheck:pass?'Two unique owned web hosts identified':'Inspect ownership/type, remove duplicates and exclude vendor entries.'},pass);}));
+ }else if(['network','system','permissions','terminal'].includes(a.family)){
+  const permission=select(left,'Configuration file permissions',[['666','666 — everyone read/write'],['600','600 — owner read/write']]);permission.value=s.permission||'666';
+  const exposure=select(left,'Management interface',[['open','Open to model network'],['closed','Closed; HTTPS remains available']]);exposure.value=s.exposure||'open';
+  const cmd=field(left,'Type a model command');cmd.placeholder='help';
+  const run=()=>{const command=cmd.value.trim();let result;const p=s.permission||'666';
+   if(command==='help')result='Supported: pwd, ls, id, cat config.env, permissions, chmod 600 config.env, discover, inspect '+address+', close management, test owner, test guest. These are simulation commands, not a real shell/scanner.';
+   else if(command==='pwd')result='/training/'+a.id;
+   else if(command==='ls')result='config.env  service.log';
+   else if(command==='id')result='uid=1000(training-owner)';
+   else if(command==='cat config.env'){s.read=true;result='TRAINING_ONLY=true\nEXPECTED_OWNER=training-owner';}
+   else if(command==='permissions')result='config.env: '+p;
+   else if(command==='chmod 600 config.env'){s.permission='600';permission.value='600';result='Updated model permission to 600.';}
+   else if(command==='discover'){s.discovered=true;result=address+' '+host+'\n10.77.1.20 api.harbor.test';}
+   else if(command==='inspect '+address){s.inspected=true;result='443 HTTPS open (required)\n8081 management '+(s.exposure==='closed'?'closed':'open (outside baseline)');}
+   else if(command==='close management'){s.exposure='closed';exposure.value='closed';result='Management interface closed; HTTPS retained.';}
+   else if(command==='test owner'){s.ownerTest=true;result='Owner read/write: ALLOWED';}
+   else if(command==='test guest'){s.guestTest=true;result='Guest read: '+(p==='600'?'DENIED':'ALLOWED — excessive');}
+   else result='Unsupported command or target. Type help. Assigned host: '+address;
+   save(a.id,s);show('$ '+command+'\n'+result);cmd.value='';};
+  left.append(button('Execute typed command',run));cmd.onkeydown=ev=>{if(ev.key==='Enter')run();};
+  left.append(button('Apply settings',()=>{s.permission=permission.value;s.exposure=exposure.value;save(a.id,s);show('Model settings applied. Test owner/guest and inspect service behaviour.');}));
+  left.append(button('Verify observed controls',()=>{const pass=a.family==='terminal'?!!s.read:a.family==='network'?!!s.discovered&&!!s.inspected:(s.permission==='600'&&!!s.ownerTest&&!!s.guestTest&&(a.family!=='system'||s.exposure==='closed'));record({permissions:s.permission||'666',management:s.exposure||'open',passed:pass,expectation:'For system tasks: owner access retained, guest access denied, management exposure closed. Repeat checks after changing controls.'},pass);}));
+ }else if(a.family==='traffic'){
+  add(left,e('pre','D: DNS query client → resolver\nB: DNS answer resolver → client\nA: HTTP request client → portal\nC: HTTP response portal → client'));
+  const order=field(left,'Type event IDs in request order, comma separated');left.append(button('Reconstruct exchange',()=>{const pass=order.value.replace(/\s/g,'').toUpperCase()==='D,B,A,C';record({submitted:order.value,correctSequence:pass,explanation:pass?'Name resolution precedes the HTTP request; each request has its corresponding response.':'Match requests with responses and resolve the name first.'},pass);}));
+ }else if(['query','web'].includes(a.family)){
+  const rows=[{id:1,name:'sample shipment'},{id:2,name:'coastal freight'},{id:3,name:"captain's manifest"}];add(left,e('pre',JSON.stringify(rows,null,2)));
+  const input=field(left,'Search for an exact shipment name','sample shipment');const mode=select(left,'Query construction model',[['unsafe','Legacy query assembly (evidence model)'],['bound','Bind values separately from query structure']]);
+  const render=select(left,'Output handling',[['html','HTML interpretation model'],['text','Plain-text rendering']]);
+  left.append(button('Process typed input',()=>{const result=rows.filter(r=>r.name===input.value);const legacy=mode.value==='unsafe';s.observed=true;s.query=mode.value;s.render=render.value;save(a.id,s);show({queryModel:legacy?'Legacy code combines data with query structure; not executed here':'SELECT id, name FROM shipments WHERE name = ?; input bound as data',input:input.value,rows:result,syntaxCharactersPresent:/['<>]/.test(input.value),note:'No raw SQL or untrusted HTML is executed. Exact-match filtering is real JavaScript over synthetic records.'});}));
+  left.append(button('Verify secure and valid behaviour',()=>{const pass=s.observed&&mode.value==='bound'&&(a.family!=='web'||render.value==='text');record({boundValues:mode.value==='bound',plainText:render.value==='text',normalInputPreserved:rows.some(r=>r.name==="captain's manifest"),passed:!!pass},!!pass);}));
+ }else if(['access','integrated'].includes(a.family)){
+  const shipments=[{id:'H101',owner:'alice',status:'in transit'},{id:'H102',owner:'bob',status:'scheduled'}];left.append(e('pre',JSON.stringify(shipments,null,2)));
+  const who=field(left,'Synthetic user: alice or bob','alice'),object=field(left,'Shipment ID','H102');const rule=select(left,'Access rule',[['weak','Authenticated user only'],['owner','Authenticated user must own shipment']]);
+  const request=()=>{const row=shipments.find(r=>r.id===object.value.trim());const valid=['alice','bob'].includes(who.value.trim());const allowed=valid&&row&&(rule.value==='weak'||row.owner===who.value.trim());const result={request:`GET /shipments/${object.value}`,user:who.value,status:!row?404:!valid?401:allowed?200:403,data:allowed?row:null};s.access=s.access||[];s.access.push({user:who.value,id:object.value,rule:rule.value,status:result.status});save(a.id,s);show(result);};left.append(button('Send model request',request));
+  add(left,e('p','Observe a non-owner request under the weak rule. Correct the rule; repeat the same request, then verify the owner still succeeds.'));
+  left.append(button('Verify access correction',()=>{const history=s.access||[];const weak=history.find(x=>x.rule==='weak'&&x.status===200&&shipments.find(r=>r.id===x.id)?.owner!==x.user);const denied=history.find(x=>x.rule==='owner'&&x.status===403);const valid=history.find(x=>x.rule==='owner'&&x.status===200);record({baselineObserved:!!weak,nonOwnerDenied:!!denied,ownerAllowed:!!valid,scope:'This engine currently covers synthetic object access; integrated LLD network/system coverage is not yet implemented in this workspace.'},!!weak&&!!denied&&!!valid);}));
+ }else if(a.family==='errors'){
+  const id=field(left,'Request a shipment ID','H999');const debug=select(left,'Error response policy',[['on','Debug details exposed'],['off','Safe public response']]);
+  left.append(button('Send model request',()=>{const found=['H101','H102'].includes(id.value);record({status:found?200:404,body:found?'Synthetic shipment found':debug.value==='on'?{error:'No row for requested ID',internalPath:'/srv/training/shipments',database:'synthetic_shipments'}:{error:'Shipment not found'},validFlow:found},!found&&debug.value==='off');}));
+ }else if(a.family==='files'){
+  const name=field(left,'File name','manifest.txt'),size=field(left,'Size in bytes','120');left.append(e('p','Policy: plain .txt names, no directory separators, 1–1024 bytes. No file upload or executable content is accepted.'));
+  left.append(button('Evaluate metadata policy',()=>{const accepted=/^[a-zA-Z0-9_-]+\.txt$/.test(name.value)&&Number(size.value)>0&&Number(size.value)<=1024;const result={name:name.value,accepted,reason:accepted?'Meets the stated model policy':'Outside allowed name/type/size policy'};s.fileTests=s.fileTests||[];s.fileTests.push(accepted);save(a.id,s);show(result);}));
+  left.append(button('Verify policy coverage',()=>record({acceptedValid:s.fileTests?.includes(true)||false,rejectedInvalid:s.fileTests?.includes(false)||false},!!s.fileTests?.includes(true)&&!!s.fileTests?.includes(false))));
+ }else if(a.family==='workflow'){
+  left.append(e('p','Stages: AUTHORISE, OBSERVE, CORROBORATE, CORRECT, RETEST. Arrange them and explain why a tool success message alone is insufficient. No framework modules run.'));
+  const order=field(left,'Stage names in order, comma separated'),reason=field(left,'Your evidence explanation','',true);
+  left.append(button('Evaluate workflow',()=>record({ordered:order.value.toUpperCase().replace(/\s/g,'')==='AUTHORISE,OBSERVE,CORROBORATE,CORRECT,RETEST',explanationRecorded:reason.value.trim().split(/\s+/).length>=10},order.value.toUpperCase().replace(/\s/g,'')==='AUTHORISE,OBSERVE,CORROBORATE,CORRECT,RETEST'&&reason.value.trim().split(/\s+/).length>=10)));
+ }else{
+  const fixtures={evidence:'A: scanner version claim, package patched; B: permission grants guest write contrary to baseline; C: configuration prerequisite unknown. Classify A/B/C as rejected/confirmed/uncertain.',priority:'A: confirmed public shipment-record disclosure; B: internal low-impact metadata clue. Rank the issues and justify using exposure and business impact.',coverage:'Portal: login, ownership, error handling. Host: permissions, service exposure. Create one check for each with a passed/failed/untested state.',retest:'A: unwanted action denied, valid action allowed. B: unwanted action denied, valid action broken. C: patch claimed, no check run. Assign fixed/partial/not-retested with reasons.'};
+  left.append(e('pre',fixtures[a.family]||fixtures.evidence));const response=field(left,'Type your evidence-based response','',true);
+  left.append(button('Save response and check completeness',()=>{const words=response.value.trim().split(/\s+/).filter(Boolean).length;s.response=response.value;record({response:response.value,words,completeness:words>=25?'Response saved for course-path submission. Content correctness requires AI/rubric review; this is not an automatic pass.':'Add scenario-specific reasoning, evidence and the decision.'},false);}));
+ }
+ add(right,e('h2','Observed result'),output,e('h3','Submission'),e('p',a.submission),e('small','Screenshots support your explanation. Course-path evaluation is separate; this public website does not verify identity or provide secure grades.'),button('Clear this attempt',()=>{if(confirm('Delete only this assignment’s local attempt?')){localStorage.removeItem(key(a.id));workspace(a);}}));
+ add(layout,left,right);root.append(layout);
+}
+function render(){notice.textContent='';const id=decodeURIComponent(location.hash.replace('#/assignment/',''));const a=location.hash.startsWith('#/assignment/')?assignments.find(x=>x.id===id):null;if(a)workspace(a);else catalogue();}
+window.addEventListener('hashchange',render);render();
