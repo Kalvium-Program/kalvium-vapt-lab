@@ -1,31 +1,37 @@
-const STATE_KEY='kalvium-readiness-v1';
-const TARGET='https://kalvium-program.github.io/kalvium-vapt-lab/';
-function state(){try{return JSON.parse(localStorage.getItem(STATE_KEY))||{ran:false,reset:false,complete:false};}catch{return {ran:false,reset:false,complete:false};}}
-function save(s){localStorage.setItem(STATE_KEY,JSON.stringify(s));}
-export function installNavigation({root,account,el,add,button,dashboard}){
- const go=hash=>{if(location.hash===hash)render();else location.hash=hash;};
- account.append(button('Live Demo',()=>go('#/demo')),button('Assignment Workspaces',()=>go('#/assignments')));
- function setup(){
-  root.replaceChildren();add(root,el('p','Optional prerequisite · L0.1 · self-paced','eyebrow'),el('h1','Preparing Your Browser Lab Workspace'),el('p','Check browser access, try a harmless request, reset the activity and prepare a readable screenshot. No account, installation or subscription required.'));
-  const navigation=el('div',undefined,'row');add(navigation,button('Live Demo',()=>go('#/demo')),button('Assignment Workspaces',()=>go('#/assignments')));root.append(navigation);
-  const checks=el('section',undefined,'panel');add(checks,el('h2','1. Check your browser'));
-  let storage=false;try{localStorage.setItem('kalvium-storage-check','ok');storage=localStorage.getItem('kalvium-storage-check')==='ok';localStorage.removeItem('kalvium-storage-check');}catch{}
-  add(checks,el('p',`JavaScript: working · Local storage: ${storage?'working':'unavailable'} · Connection: ${location.protocol==='https:'?'HTTPS':'local development'}`),el('p','Use a recent Chrome, Edge or Firefox browser. Progress stays on this browser/device. Private browsing or clearing site data may remove it. Browser scores are not verified course grades.','muted'));root.append(checks);
-  let s=state();const panel=el('section',undefined,'panel'),output=el('pre'),status=el('p');output.setAttribute('aria-live','polite');
-  const update=()=>{output.textContent=s.ran?'GET /training/status\nTarget: HarborLink fixed teaching model\nHTTP/1.1 200 OK\nContent-Type: application/json\n\n{"status":"ready","data":"synthetic"}\n\nNo request was sent to a real target.':'Ready to begin. No interaction has been run. This is the baseline state.';status.textContent=`Sample interaction: ${s.ran?'observed':'not run'} · Reset demonstrated: ${s.reset?'yes':'not yet'} · Readiness activity: ${s.complete?'complete':'in progress'}`;};
-  add(panel,el('h2','2. Try an interaction and reset'),el('p','Run the sample request. Read the method, status and synthetic response. Reset the scenario and confirm its baseline returns. Run it again before marking complete.'),button('Run sample request',()=>{s.ran=true;save(s);update();},'primary'),button('Reset sample scenario',()=>{if(s.ran)s.reset=true;s.ran=false;save(s);update();}),output,status);
-  const confirm=el('input');confirm.type='checkbox';confirm.style.width='auto';confirm.style.display='inline-block';const label=el('label');add(label,confirm,el('span',' I can explain the response and locate the course-path submission area.'));panel.append(label);
+const KEY='kalvium-setup-terminal-v1';
+function initial(){return {folder:false,inside:false,read:false,note:'',complete:false,history:[]};}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||initial();}catch{return initial();}}
+export function installNavigation({root,account,el,add,button}){
+ account.replaceChildren(el('span','Public lab · no login'));
+ function render(){
+  let s=load();const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s));}catch{feedback.textContent='Browser storage unavailable; keep your screenshots before leaving.';}};
+  root.replaceChildren();add(root,el('p','L0.1 · Optional setup assignment','eyebrow'),el('h1','Prepare Your Investigation Workspace'),el('p','Create a working folder, read the engagement scope and save your own observation. Type commands into the training terminal. No real files, programs or external targets are accessed.'));
+  const grid=el('div',undefined,'workspace'),instructions=el('section',undefined,'panel'),work=el('section',undefined,'panel');
+  add(instructions,el('h2','Your task'),el('p','You are preparing to investigate HarborLink. Before any security task, organise your workspace and confirm what you are allowed to assess.'),el('ol'));
+  const list=instructions.querySelector('ol');for(const text of ['Find your current directory and list its files.','Read scope.txt. Identify the only authorised target and one prohibited activity.','Create a folder named evidence and enter it.','Write observation.txt using your own sentence about the scope.','Read your saved note. Answer the two questions and check your work.'])list.append(el('li',text));
+  const help=el('details');add(help,el('summary','Command reference'),el('pre','pwd\nls\ncat scope.txt\nmkdir evidence\ncd evidence\nwrite observation.txt YOUR OWN SENTENCE\ncat observation.txt\nhelp'));instructions.append(help);
+  add(instructions,el('h3','Submit in your course path'),el('p','Upload two screenshots: terminal showing your folder and saved observation; completed task showing your answers and result. No PDF or website account required. Windows: Win + Shift + S. macOS: Shift + Command + 4.'),el('small','Simulation only. Progress stays in this browser. Local checks are formative, not verified grades.'));
+  const output=el('pre');output.setAttribute('aria-live','polite');const update=()=>{output.textContent=s.history.join('\n\n')||'HarborLink training terminal\nType help to view supported commands.';output.scrollTop=output.scrollHeight;};
+  const label=el('label','Terminal command'),input=el('input');input.placeholder='Type a command, then press Enter';input.autocomplete='off';input.spellcheck=false;label.append(input);
   const feedback=el('p');feedback.setAttribute('role','status');
-  add(panel,button('Check readiness',()=>{if(!storage){feedback.textContent='Enable site storage in a normal browser window, then reload before continuing.';return;}if(!s.ran||!s.reset||!confirm.checked){feedback.textContent='Not yet: run → reset → run again, then confirm the statement above.';return;}s.complete=true;save(s);update();feedback.textContent='L0.1 readiness complete. Capture this task, response and completion result for your course-path submission.';},'primary'),feedback);root.append(panel);update();
-  const evidence=el('section',undefined,'panel');add(evidence,el('h2','3. Capture evidence and submit'),el('p','Windows: Win + Shift + S. macOS: Shift + Command + 4. Capture the lesson title, request/response and readiness result. Exclude other tabs, personal information and credentials.'),el('p','Upload 1–2 screenshots in the L0.1 course-path assignment and add two sentences: what reset changed, and where your progress is stored. Submission happens in your course platform—not on this public website.'),el('p','Already comfortable with browser access and evidence capture? This prerequisite is optional. Complete it if you need setup support. No real Linux environment or scanning tool is installed here.'));root.append(evidence);
+  function run(){const cmd=input.value.trim();if(!cmd)return;let result;const where=s.inside?'/home/student/evidence':'/home/student';
+   if(cmd==='help')result='Commands: pwd, ls, cat scope.txt, mkdir evidence, cd evidence, write observation.txt <your sentence>, cat observation.txt. No real shell commands are executed.';
+   else if(cmd==='pwd')result=where;
+   else if(cmd==='ls')result=s.inside?(s.note?'observation.txt':'(empty directory)'):'scope.txt'+(s.folder?'  evidence/':'');
+   else if(cmd==='cat scope.txt'&&!s.inside){s.read=true;result='ENGAGEMENT SCOPE\nAuthorised target: portal.harbor.test\nUse synthetic records in the assigned model only.\nProhibited: testing public websites or collecting real credentials.\nStop if you encounter unexpected real data.';}
+   else if(cmd==='mkdir evidence'&&!s.inside){result=s.folder?'Directory already exists.':'Created /home/student/evidence';s.folder=true;}
+   else if(cmd==='cd evidence'&&!s.inside){if(s.folder){s.inside=true;result='Working directory: /home/student/evidence';}else result='Directory not found. Create evidence first.';}
+   else if(cmd.startsWith('write observation.txt ')&&s.inside){const note=cmd.slice('write observation.txt '.length).trim();if(note.split(/\s+/).length<8)result='Write your own observation of at least eight words.';else{s.note=note;s.complete=false;result='Saved observation.txt. Use cat observation.txt to inspect it.';}}
+   else if(cmd==='cat observation.txt'&&s.inside)result=s.note||'File not found. Write your observation first.';
+   else result='Command unavailable here. Check your directory and type help. This is a fixed training terminal, not a host shell.';
+   s.history.push(`${where} $ ${cmd}\n${result}`);s.history=s.history.slice(-30);save();update();input.value='';input.focus();
+  }
+  add(work,el('h2','Training terminal'),output,label,button('Execute typed command',run,'primary'));input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();run();}});
+  function answer(text){const l=el('label',text),a=el('input');l.append(a);work.append(l);return a;}
+  const target=answer('Which hostname is authorised?'),prohibited=answer('Name one prohibited activity in your own words.');
+  add(work,button('Check my work',()=>{const failures=[];if(!s.read)failures.push('Read scope.txt before entering evidence.');if(!s.folder||!s.inside)failures.push('Create and enter the evidence directory.');if(s.note.split(/\s+/).filter(Boolean).length<8)failures.push('Save an observation of at least eight words.');if(!s.history.some(h=>h.includes('$ cat observation.txt\n')&&s.note&&h.endsWith(s.note)))failures.push('Read your saved observation.');if(target.value.trim().toLowerCase()!=='portal.harbor.test')failures.push('Recheck the authorised hostname.');if(prohibited.value.trim().split(/\s+/).length<3||!/(public|external|real|credential)/i.test(prohibited.value))failures.push('Explain a prohibited activity from the scope.');if(failures.length){feedback.textContent='Not yet: '+failures.join(' ');return;}s.complete=true;save();feedback.textContent='Workspace ready. Folder, scope reading, saved note and answers checked. Capture your evidence for the course path.';},'primary'),button('Reset assignment',()=>{if(confirm('Delete this assignment’s folder, note and progress?')){localStorage.removeItem(KEY);render();}}),feedback);
+  if(s.complete)feedback.textContent='Workspace previously completed in this browser. Recheck your answers before capturing new evidence.';
+  update();add(grid,instructions,work);root.append(grid);
  }
- function demo(){root.replaceChildren();add(root,el('p','Live Demo · guided example','eyebrow'),el('h1','See How the Workspace Works'),el('p','Read a normal request before investigating any weakness. This demonstration is separate from your assignment attempt.'));
- const output=el('pre','Choose a demonstration step.');const panel=el('section',undefined,'panel');
- add(panel,button('1. Show request',()=>{output.textContent='GET /training/status HTTP/1.1\nHost: portal.harbor.test\n\nGET asks for information. The host is a synthetic teaching name.';}),button('2. Show response',()=>{output.textContent='HTTP/1.1 200 OK\nContent-Type: application/json\n\n{"status":"ready"}\n\n200 means this modeled request succeeded. It does not prove every security control is correct.';}),button('3. Explain reset',()=>{output.textContent='Reset restores scenario state. It is not remediation. Your local attempt history can remain even when the target model returns to baseline. Clearing browser site data is different: that can erase saved progress.';}),output,button('Open L0.1 Assignment',()=>go('#/assignment/0.1'),'primary'));root.append(panel);
- }
- function assignments(){root.replaceChildren();add(root,el('p','Assignment Workspaces','eyebrow'),el('h1','Choose Your Assignment'),el('p','Each coursework assignment will have its own workspace as it is developed. Only L0.1 is mapped here now; other existing labs are generic prototype exercises, not completed course assignments.'));
- const card=el('section',undefined,'card');add(card,el('span',state().complete?'Readiness complete':'Optional setup','badge'),el('h2','L0.1 · Preparing Your Browser Lab Workspace'),el('p','Check access, run/reset a sample request and capture evidence.'),button('Open L0.1 Workspace',()=>go('#/assignment/0.1'),'primary'));root.append(card);root.append(button('Explore existing prototype labs',()=>go('#/labs')));
- }
- async function render(){try{const route=location.hash;if(route==='#/demo')demo();else if(route==='#/assignments')assignments();else if(route==='#/assignment/0.1')setup();else await dashboard();}catch(e){root.replaceChildren(el('p','Workspace could not open: '+e.message));}}
- window.addEventListener('hashchange',render);return render;
+ return render;
 }
