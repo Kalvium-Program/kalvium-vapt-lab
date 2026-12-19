@@ -12,13 +12,49 @@ const go=id=>{location.hash=id?'#/assignment/'+id:'#/assignments';};
 document.querySelector('#account').replaceChildren(button('Assignments',()=>go()),e('span','No login · local progress'));
 function catalogue(){root.replaceChildren();add(root,e('p','Kalvium VAPT Lab'),e('h1','Assignment Workspaces'),e('p',`${assignments.length} LLD assignment entries: 25 mandatory, 15 bonus and 5 assessment checkpoints. Related assignments reuse interactive engines with separate saved attempts. This is a browser prototype; family workspaces are not all bespoke, fully authored LLD scenarios.`));
  for(const module of [...new Set(assignments.map(a=>a.module))]){root.append(e('h2',module));const grid=e('div');grid.className='grid';for(const a of assignments.filter(a=>a.module===module)){const card=e('section');card.className='card';add(card,e('small',`${a.id} · ${a.type}`),e('h3',a.title),e('p',state(a.id).passed?'Local checks passed':'Interactive workspace'),button('Open assignment',()=>go(a.id)));grid.append(card);}root.append(grid);}}
+function passiveLedger(left,a,s,show){
+ const rows=[
+  {name:'Tracking portal',status:'include',basis:'brief',hint:'Read the written brief. It names this model.',dns:'14 January: saved A record, tracking.harbor.test is paired with 192.0.2.30 (example address).',header:'14 January: saved response, Content-Type: text/html. A generic gateway label appears. The label is a clue only.',inventory:'16 January: owner HarborLink. The written brief includes this training model.'},
+  {name:'Track alias',status:'alias',basis:'inventory',hint:'Check how the inventory describes this name. Does it describe a separate component?',dns:'14 January: saved alias record, track.harbor.test points to tracking.harbor.test.',header:'The saved response matches the tracking portal record. No separate response was supplied.',inventory:'16 January: listed as an alternate name for the tracking portal. It is not listed as a separate component.'},
+  {name:'Support desk',status:'exclude',basis:'brief',hint:'HarborLink owns it, but read what the written brief says about this review.',dns:'14 January: saved A record, support.harbor.test is paired with 192.0.2.31 (example address).',header:'14 January: saved response, Content-Type: text/html.',inventory:'16 January: owner HarborLink. The written brief explicitly excludes the support desk.'},
+  {name:'Delivery-notice provider',status:'exclude',basis:'brief',hint:'Check who controls this service and what the brief says about it.',dns:'14 January: supplied mail record names mail.vendor.invalid as the delivery-notice provider.',header:'No saved web response was supplied for this provider.',inventory:'16 January: external provider. The written brief excludes it.'},
+  {name:'Archive',status:'unclear',basis:'old',hint:'Is there a current record or approval for this name, or only an older mention?',dns:'2 November: an old worksheet mentions archive.harbor.test. No newer record confirms it.',header:'No saved response was supplied.',inventory:'16 January: not in the current inventory and not named in the written brief.'}];
+ const statusLabels={include:'Included model',alias:'Alternate name of an included model',exclude:'Excluded',unclear:'Unclear: leave unreviewed'};
+ const basisLabels={brief:'The written brief names or excludes it',inventory:'The current inventory links it to an included component',old:'Only an older record names it; no current approval',header:'A saved DNS or header record grants permission'};
+ const short={brief:'written brief',inventory:'current inventory',old:'older record only'};
+ s.ledger=s.ledger||{};s.viewed=s.viewed||{};let i=0;
+ const brief=e('p','Written brief, 16 January: the tracking portal model is included. The support desk and the delivery-notice provider are excluded. Archive is not listed.');
+ const picker=e('div'),srcRow=e('div'),head=e('h3'),record=e('pre','Select a source to read it.'),msg=e('p'),list=e('ul'),count=e('strong');
+ msg.setAttribute('role','status');msg.setAttribute('aria-live','polite');
+ rows.forEach((r,k)=>{const b=button(r.name,()=>open(k));b.setAttribute('aria-pressed','false');picker.append(b);});
+ for(const [key,label] of [['dns','DNS snapshot'],['header','Saved HTTP headers'],['inventory','Inventory and scope']]){srcRow.append(button(label,()=>{const seen=s.viewed[i]=s.viewed[i]||[];if(!seen.includes(key))seen.push(key);save(a.id,s);record.textContent=rows[i][key];}));}
+ left.append(brief,picker,head,srcRow,record);
+ const status=select(left,'Review status',[['','Choose a status'],...Object.entries(statusLabels)]);
+ const basis=select(left,'Which source supports that status?',[['','Choose a source'],...Object.entries(basisLabels)]);
+ left.append(button('Record decision',()=>{
+  const r=rows[i],seen=s.viewed[i]||[];
+  if(seen.length<3){msg.textContent='Read all three sources for this name before deciding.';return;}
+  if(!status.value||!basis.value){msg.textContent='Choose a status and the source that supports it.';return;}
+  if(basis.value==='header'){msg.textContent='Not recorded. A saved DNS or header record describes an observation. It does not grant permission to review anything.';return;}
+  if(status.value!==r.status){msg.textContent='Not recorded. '+r.hint;return;}
+  if(basis.value!==r.basis){msg.textContent='The status fits, but that source does not establish it. Which record actually does?';return;}
+  s.ledger[i]={status:status.value,basis:basis.value};render();
+  const done=Object.keys(s.ledger).length===rows.length;
+  if(done){s.passed=true;show('Ledger complete (5 / 5). One included model with one alternate name, two excluded entries, and one unclear entry left unreviewed. No lookups were made.');}
+  else{msg.textContent=r.name+' recorded. Open the next name.';}
+  save(a.id,s);
+ }),msg,e('h3','Ledger'),count,list);
+ function render(){count.textContent=Object.keys(s.ledger).length+' / '+rows.length;list.replaceChildren();rows.forEach((r,k)=>{const d=s.ledger[k];if(d)list.append(e('li',r.name+': '+statusLabels[d.status]+' | '+short[d.basis]));});}
+ function open(k){i=k;head.textContent=rows[k].name;record.textContent='Select a source to read it.';status.value=s.ledger[k]?s.ledger[k].status:'';basis.value=s.ledger[k]?s.ledger[k].basis:'';msg.textContent='';[...picker.children].forEach((b,n)=>b.setAttribute('aria-pressed',String(n===k)));}
+ render();open(0);
+}
 function workspace(a){let s=state(a.id);root.replaceChildren();add(root,e('p',`${a.id} · ${a.type}`),e('h1',a.title),e('p',a.task));const layout=e('div');layout.className='workspace';const left=e('section'),right=e('section');left.className=right.className='panel';const output=e('pre','Perform the task to see its output.');output.setAttribute('aria-live','polite');const log=[];
  function show(x){log.push(typeof x==='string'?x:JSON.stringify(x,null,2));output.textContent=log.slice(-15).join('\n\n');}
  function record(result,pass=false){s.last=result;s.passed=pass;save(a.id,s);show(result);}
- add(left,e('h2','Work area'),e('p','Change inputs, inspect the result and compare weak versus corrected controls. Nothing here sends requests to arbitrary targets or executes untrusted code.'));
+ add(left,e('h2','Work area'),e('p',a.id==='1.5'?'Read the supplied sources for each name, then record a decision. Nothing here sends requests, runs lookups or contacts any system.':'Change inputs, inspect the result and compare weak versus corrected controls. Nothing here sends requests to arbitrary targets or executes untrusted code.'));
  const variant=a.id.split('').reduce((n,c)=>n+c.charCodeAt(0),0)%3;
  const host=['portal','dispatch','cargo'][variant]+'.harbor.test';const address='10.77.'+(variant+1)+'.10';
- if(['recon','dns'].includes(a.family)){
+ if(a.id==='1.5'){passiveLedger(left,a,s,show);}else if(['recon','dns'].includes(a.family)){
   const records=[{name:host,type:'A',value:address,owner:'HarborLink'},{name:'api.harbor.test',type:'A',value:'10.77.1.20',owner:'HarborLink'},{name:host,type:'CNAME-INVENTORY',value:host,owner:'HarborLink'},{name:'harbor.test',type:'MX',value:'mail.vendor.invalid',owner:'Vendor'},{name:'archive.vendor.invalid',type:'A',value:'192.0.2.18',owner:'Vendor'}];
   add(left,e('p','Scope: HarborLink A-record web hosts only. Vendor services are excluded. Duplicate observations do not create new assets.'),e('pre',JSON.stringify(records,null,2)));
   const filter=field(left,'Filter records by name or type');left.append(button('Query local dataset',()=>{s.inspected=true;save(a.id,s);show(records.filter(r=>JSON.stringify(r).toLowerCase().includes(filter.value.toLowerCase())));}));
