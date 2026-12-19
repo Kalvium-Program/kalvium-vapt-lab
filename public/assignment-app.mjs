@@ -20,7 +20,7 @@ function passiveLedger(left,a,s,show){
   {name:'Delivery-notice provider',status:'exclude',basis:'brief',hint:'Check who controls this service and what the brief says about it.',dns:'14 January: supplied mail record names mail.vendor.invalid as the delivery-notice provider.',header:'No saved web response was supplied for this provider.',inventory:'16 January: external provider. The written brief excludes it.'},
   {name:'Archive',status:'unclear',basis:'old',hint:'Is there a current record or approval for this name, or only an older mention?',dns:'2 November: an old worksheet mentions archive.harbor.test. No newer record confirms it.',header:'No saved response was supplied.',inventory:'16 January: not in the current inventory and not named in the written brief.'}];
  const statusLabels={include:'Included model',alias:'Alternate name of an included model',exclude:'Excluded',unclear:'Unclear: leave unreviewed'};
- const basisLabels={brief:'The written brief names or excludes it',inventory:'The current inventory links it to an included component',old:'Only an older record names it; no current approval',header:'A saved DNS or header record grants permission'};
+ const basisLabels={brief:'Written brief: it names or excludes this name',inventory:'Inventory: it links this name to an included component',old:'Older record only: nothing current confirms it',header:'DNS snapshot or saved header: the record itself'};
  const short={brief:'written brief',inventory:'current inventory',old:'older record only'};
  s.ledger=s.ledger||{};s.viewed=s.viewed||{};let i=0;
  const brief=e('p','Written brief, 16 January: the tracking portal model is included. The support desk and the delivery-notice provider are excluded. Archive is not listed.');
@@ -35,7 +35,7 @@ function passiveLedger(left,a,s,show){
   const r=rows[i],seen=s.viewed[i]||[];
   if(seen.length<3){msg.textContent='Read all three sources for this name before deciding.';return;}
   if(!status.value||!basis.value){msg.textContent='Choose a status and the source that supports it.';return;}
-  if(basis.value==='header'){msg.textContent='Not recorded. A saved DNS or header record describes an observation. It does not grant permission to review anything.';return;}
+  if(basis.value==='header'){msg.textContent='Not recorded. A saved DNS or header record only describes what was observed. It cannot give permission. Permission comes from the written brief, and ownership or alternate names come from the inventory. Choose one of those sources.';return;}
   if(status.value!==r.status){msg.textContent='Not recorded. '+r.hint;return;}
   if(basis.value!==r.basis){msg.textContent='The status fits, but that source does not establish it. Which record actually does?';return;}
   s.ledger[i]={status:status.value,basis:basis.value};render();
