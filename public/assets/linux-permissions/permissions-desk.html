@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PayLeaf Permissions Desk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#172136;color:#ecf4ff;font:15px/1.45 system-ui}header{background:#202d43;padding:8px 14px;border-bottom:1px solid #40536e}main{max-width:720px;margin:auto;padding:12px}h1{font-size:18px;margin:0}p{margin:7px 0}.muted{color:#c0d5ed;font-size:13px}.scenarios{display:flex;flex-wrap:wrap;gap:5px}button{font:inherit;border-radius:7px;border:1px solid #91a9c3;background:#e9f3ff;color:#132d49;padding:6px 9px;cursor:pointer}button[aria-pressed=true]{background:#bce9d9;border-color:#6bcab1}button:focus-visible{outline:3px solid #fdd481;outline-offset:2px}pre{background:#101a2d;color:#bbf4df;padding:9px;border-radius:7px;white-space:pre-wrap;overflow-wrap:anywhere;margin:9px 0}#result{background:#22344e;padding:8px;border-radius:7px;min-height:58px}
+</style><body><header>● ● ● &nbsp; PayLeaf demo &nbsp; / &nbsp; TERMINAL</header><main>
+<h1>Predict the access decision</h1><p class="muted">Sam belongs to payops; Riya does not. Fictional records only. No commands run.</p>
+<nav class="scenarios" aria-label="Scenarios"><button data-case="0">Sam reads</button><button data-case="1">Sam edits</button><button data-case="2">Riya reads</button><button data-case="3">Sam lists</button><button data-case="4">Sam creates</button></nav>
+<pre id="row"></pre><p id="question"></p><button id="allow">Predict: allowed</button> <button id="deny">Predict: denied</button><p id="result" role="status" aria-live="polite"></p>
+</main><script>
+const cases=[['Can Sam read app.conf?',true,'Group r is set.'],['Can Sam edit app.conf?',false,'Group w is missing.'],['Can Riya read app.conf?',false,'Others get no bits.'],['Can Sam list reports/?',true,'Group r and x are set.'],['Can Sam create an entry in reports/?',false,'Group w is missing.']];
+const byId=id=>document.getElementById(id), tabs=[...document.querySelectorAll('[data-case]')];let current=0;
+function show(index){current=index;tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(index===j)));byId('row').textContent=index<3?'-rw-r-----  payleaf  payops  app.conf':'drwxr-x---  payleaf  payops  reports/';byId('question').textContent=cases[index][0];byId('result').textContent='Choose a prediction to reveal the simulated verdict.';}
+function predict(guess){const [,allowed,why]=cases[current];byId('result').textContent=(guess===allowed?'Correct. ':'Not quite. ')+(allowed?'ALLOWED: ':'DENIED: ')+why;}
+tabs.forEach((b,i)=>b.onclick=()=>show(i));byId('allow').onclick=()=>predict(true);byId('deny').onclick=()=>predict(false);show(0);
+</script></body></html>

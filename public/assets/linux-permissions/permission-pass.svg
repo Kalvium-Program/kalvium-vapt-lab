@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 340" role="img" aria-labelledby="t d">
+<title id="t">Read one permission row in three groups</title><desc id="d">A pastel access card shows a regular file marker followed by owner rw dash, group r dash dash, and others dash dash dash. These groups give mode 640.</desc>
+<rect width="930" height="340" rx="26" fill="#f2f8ff"/><g font-family="Arial,sans-serif" fill="#203857" text-anchor="middle">
+<text x="465" y="50" font-size="28" font-weight="bold">One file. Three sets of permissions.</text>
+<rect x="36" y="84" width="112" height="168" rx="18" fill="#fff" stroke="#becfe3"/><path d="M74 106h29l15 15v34H74Z" fill="#dcecff" stroke="#6c92b6" stroke-width="2"/><path d="M103 106v15h15" fill="none" stroke="#6c92b6" stroke-width="2"/><text x="92" y="191" font-family="monospace" font-size="27">-</text><text x="92" y="226" font-size="15">Regular file</text>
+<rect x="169" y="84" width="220" height="168" rx="18" fill="#def4e7" stroke="#9dccb1"/><rect x="411" y="84" width="220" height="168" rx="18" fill="#eee5fb" stroke="#bca6de"/><rect x="653" y="84" width="240" height="168" rx="18" fill="#fff0c9" stroke="#dec382"/>
+<g font-size="22" font-weight="bold"><text x="279" y="126">Owner</text><text x="521" y="126">File group</text><text x="773" y="126">Others</text></g><g font-family="monospace" font-size="37"><text x="279" y="182">rw-</text><text x="521" y="182">r--</text><text x="773" y="182">---</text></g><g font-size="18"><text x="279" y="224">4 + 2 = 6</text><text x="521" y="224">4 = 4</text><text x="773" y="224">0</text></g>
+<text x="465" y="304" font-size="21">Pick the matching class. Then check the requested action.</text></g></svg>
