@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prepare the Service Handover</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#243344;font:16px/1.45 system-ui,sans-serif}main{max-width:760px;padding:1rem;margin:auto}h1{font-size:1.3rem;margin:0}p{margin:.45rem 0}li{margin:.25rem 0}label{display:block;margin:.65rem 0;font-weight:650}select{display:block;width:100%;border:1px solid #94a3b8;border-radius:6px;background:#fff;color:#243344;font:inherit;padding:.45rem;margin-top:.25rem}button{font:inherit;background:#334b5d;border:0;border-radius:6px;padding:.45rem .8rem;color:white;cursor:pointer}#result:not(:empty){background:#eef3f5;padding:.55rem .7rem;border-radius:6px}
+</style>
+<main>
+<h1>Prepare the Service Handover</h1>
+<p>Use three fictional records to fill in Mira’s handover for the tracking portal.</p>
+<ul>
+<li><b>Saved header:</b> The portal reports <code>demo-web 2.4.1</code>.</li>
+<li><b>Portal inventory:</b> A patched package is installed. The running build is not listed.</li>
+<li><b>Vendor note:</b> The advisory applies only if module X is enabled. No portal configuration record is supplied.</li>
+</ul>
+<form>
+<label>1. What is verified?<select name="verified" required><option value="">Select a statement</option><option value="yes">A patched package is installed.</option><option value="no">The running process uses the patched build.</option></select></label>
+<label>2. What is still unknown?<select name="unknown" required><option value="">Select a statement</option><option value="no">Whether the header reports a version.</option><option value="yes">The running build and whether module X is enabled.</option></select></label>
+<label>3. What goes in the handover?<select name="handover" required><option value="">Select a statement</option><option value="no">The banner confirms that the advisory applies.</option><option value="yes">Applicability is unconfirmed. Ask the approved contact to verify the running build and module setting.</option><option value="no2">The installed package proves that the advisory does not apply.</option></select></label>
+<button type="submit">Check handover</button>
+<p id="result" role="status"></p>
+</form>
+</main>
+<script>
+const form = document.querySelector('form');
+const result = document.querySelector('#result');
+const hints = {
+  verified: '1. Read what the inventory says about installed versus running software.',
+  unknown: '2. Look for the running build and the advisory’s configuration requirement.',
+  handover: '3. Keep applicability unconfirmed while those records are missing.'
+};
+form.addEventListener('change', () => { result.textContent = ''; });
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const values = new FormData(form);
+  const missed = Object.keys(hints).filter(key => values.get(key) !== 'yes');
+  result.textContent = missed.length ? missed.map(key => hints[key]).join(' ') : 'Handover complete. You separated the installed package from the running build and left applicability unconfirmed.';
+});
+</script>
+</html>
