@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" viewBox="0 0 760 330" role="img" aria-labelledby="title desc">
+<title id="title">Keep observations on the correct side of a change</title>
+<desc id="desc">A 5 December record shows a patched build running. A 6 December restart is recorded, but the build running after it is unknown.</desc>
+<rect width="760" height="330" rx="16" fill="#f6f7f8"/>
+<g font-family="system-ui,sans-serif" fill="#253648">
+<text x="28" y="48" font-size="27" font-weight="700">Evidence before and after a restart</text>
+<path d="M52 92 H708" stroke="#80909e" stroke-width="3"/>
+<circle cx="145" cy="92" r="7" fill="#506c61"/><circle cx="380" cy="92" r="7" fill="#74654e"/><circle cx="615" cy="92" r="7" fill="#58697c"/>
+<rect x="28" y="116" width="224" height="130" rx="9" fill="#e8efeb"/><rect x="268" y="116" width="224" height="130" rx="9" fill="#efece6"/><rect x="508" y="116" width="224" height="130" rx="9" fill="#e8edf2"/>
+<g font-size="19" font-weight="700"><text x="45" y="148">5 Dec: saved record</text><text x="285" y="148">6 Dec: restart</text><text x="525" y="148">After the restart</text></g>
+<g font-size="18"><text x="45" y="183">Patched build was</text><text x="45" y="208">running then.</text><text x="285" y="183">Change log confirms</text><text x="285" y="208">a restart only.</text><text x="525" y="183">No build record.</text><text x="525" y="208">Current build unknown.</text></g>
+<text x="28" y="291" font-size="18">Use the earlier record for the earlier state, not as proof of the current state.</text>
+</g></svg>
