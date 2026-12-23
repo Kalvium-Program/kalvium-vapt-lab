@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review Mira’s Note</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#22354a;background:#fff;font:16px/1.45 system-ui,sans-serif}main{max-width:800px;margin:auto;padding:.8rem}h1{font-size:1.25rem;margin:0 0 .4rem}p{margin:.4rem 0}ul{margin:.5rem 0;padding-left:1.4rem}fieldset{margin:.7rem 0;padding:.45rem .65rem;border:1px solid #cbd5e1;border-radius:8px}legend{font-weight:650}label{display:flex;gap:.45rem;align-items:baseline;margin:.4rem 0;cursor:pointer}input{flex:none}button{background:#263d52;color:#fff;border:0;border-radius:7px;padding:.45rem .7rem;font:inherit;cursor:pointer}#feedback:not(:empty){background:#eef3f7;border-left:3px solid #647c91;padding:.45rem .65rem}
+</style>
+<main>
+<h1>Review Mira’s Note</h1>
+<p>Mira wants to write “The portal is affected.” Check the three saved, fictional records first.</p>
+<ul>
+<li><strong>Public portal, 5 Dec:</strong> The edge response reports <code>demo-web 2.4.1</code>.</li>
+<li><strong>Shipment API, 5 Dec:</strong> Its inventory lists a patched package. No portal package record is provided.</li>
+<li><strong>Vendor note:</strong> The advisory applies only when module X is enabled. The portal’s module setting is unknown.</li>
+</ul>
+<form>
+<fieldset>
+<legend>Which note should Mira keep?</legend>
+<label><input type="radio" name="note" value="banner" required> The portal is affected because its banner shows version 2.4.1.</label>
+<label><input type="radio" name="note" value="package"> The portal is patched because the API’s package record lists a fix.</label>
+<label><input type="radio" name="note" value="unknown"> Applicability is unconfirmed. Ask for the portal’s running build and module setting.</label>
+</fieldset>
+<button type="submit">Check answer</button>
+<p id="feedback" role="status"></p>
+</form>
+</main>
+<script>
+const form = document.querySelector('form');
+const feedback = document.querySelector('#feedback');
+const messages = {
+  banner: 'Try again. The banner is a clue, and it does not show whether module X is enabled.',
+  package: 'Try again. The package record describes the API, not the portal.',
+  unknown: 'Correct. The records describe different components, and the portal’s running build and module setting are unconfirmed.'
+};
+form.addEventListener('change', () => { feedback.textContent = ''; });
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  feedback.textContent = messages[new FormData(form).get('note')];
+});
+</script>
+</html>
